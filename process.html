@@ -58,7 +58,8 @@ body {
 .winnowing-link,
 .grinding-link,
 .mixing-link,
-.refining-link {
+.refining-link,
+.conching-link {
     position: absolute;
     display: block;
     z-index: 2;
@@ -78,7 +79,8 @@ body {
 .winnowing-link:hover,
 .grinding-link:hover,
 .mixing-link:hover,
-.refining-link:hover {
+.refining-link:hover,
+.conching-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
@@ -88,7 +90,8 @@ body {
 .winnowing-link:focus-visible,
 .grinding-link:focus-visible,
 .mixing-link:focus-visible,
-.refining-link:focus-visible {
+.refining-link:focus-visible,
+.conching-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
@@ -165,6 +168,17 @@ body {
 
 .refining-link {
     left: 22.5%;
+    top: 46.5%;
+    width: 18.5%;
+    height: 19%;
+}
+
+/* =========================
+   8 精錬（コンチング）
+========================= */
+
+.conching-link {
+    left: 42.5%;
     top: 46.5%;
     width: 18.5%;
     height: 19%;
@@ -343,6 +357,15 @@ body {
         height: 12.5%;
     }
 
+    /* 8 精錬（3行目の中央） */
+
+    .conching-link {
+        left: 34%;
+        top: 43%;
+        width: 30.5%;
+        height: 12.5%;
+    }
+
     /* ポップアップ */
 
     .modal {
@@ -477,6 +500,16 @@ body.modal-open {
         class="refining-link"
         aria-label="7 微細化の解説を開く"
         onclick="openRefining()">
+    </button>
+
+
+    <!-- 8 精錬（コンチング） -->
+
+    <button
+        type="button"
+        class="conching-link"
+        aria-label="8 精錬の解説を開く"
+        onclick="openConching()">
     </button>
 
 </div>
@@ -788,6 +821,48 @@ body.modal-open {
 </div>
 
 
+
+<!-- =========================
+     8 精錬 ポップアップ
+========================= -->
+
+<div
+    id="conchingModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="精錬（コンチング）">
+
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-button"
+            aria-label="閉じる"
+            onclick="closeConching()">
+            ×
+        </button>
+
+        <picture>
+
+            <!-- スマートフォン用 -->
+            <source
+                media="(max-width: 767px)"
+                srcset="8sconching.png">
+
+            <!-- PC用 -->
+            <img
+                src="8conching.png"
+                alt="8 精錬（コンチング）の工程解説"
+                class="modal-image">
+
+        </picture>
+
+    </div>
+
+</div>
+
+
 <!-- =========================
      JavaScript
 ========================= -->
@@ -1005,6 +1080,36 @@ function closeRefining() {
 
 
 /* =========================
+   8 精錬を開く
+========================= */
+
+function openConching() {
+
+    const modal = document.getElementById("conchingModal");
+
+    modal.classList.add("active");
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+/* =========================
+   8 精錬を閉じる
+========================= */
+
+function closeConching() {
+
+    const modal = document.getElementById("conchingModal");
+
+    modal.classList.remove("active");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+/* =========================
    背景クリックで閉じる
 ========================= */
 
@@ -1092,6 +1197,18 @@ document.getElementById("refiningModal").addEventListener(
 );
 
 
+document.getElementById("conchingModal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeConching();
+        }
+
+    }
+);
+
+
 /* =========================
    Escキーで閉じる
 ========================= */
@@ -1113,6 +1230,8 @@ document.addEventListener("keydown", function(event) {
         closeMixing();
 
         closeRefining();
+
+        closeConching();
 
     }
 
