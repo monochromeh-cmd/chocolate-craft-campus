@@ -59,7 +59,8 @@ body {
 .grinding-link,
 .mixing-link,
 .refining-link,
-.conching-link {
+.conching-link,
+.tempering-link {
     position: absolute;
     display: block;
     z-index: 2;
@@ -80,7 +81,8 @@ body {
 .grinding-link:hover,
 .mixing-link:hover,
 .refining-link:hover,
-.conching-link:hover {
+.conching-link:hover,
+.tempering-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
@@ -91,7 +93,8 @@ body {
 .grinding-link:focus-visible,
 .mixing-link:focus-visible,
 .refining-link:focus-visible,
-.conching-link:focus-visible {
+.conching-link:focus-visible,
+.tempering-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
@@ -181,6 +184,17 @@ body {
     left: 42.5%;
     top: 46.5%;
     width: 18.5%;
+    height: 19%;
+}
+
+/* =========================
+   9 調温（テンパリング）
+========================= */
+
+.tempering-link {
+    left: 60.9%;
+    top: 46.5%;
+    width: 18%;
     height: 19%;
 }
 
@@ -366,6 +380,15 @@ body {
         height: 12.5%;
     }
 
+    /* 9 調温（3行目の右端） */
+
+    .tempering-link {
+        left: 65.5%;
+        top: 43%;
+        width: 30%;
+        height: 12.5%;
+    }
+
     /* ポップアップ */
 
     .modal {
@@ -510,6 +533,16 @@ body.modal-open {
         class="conching-link"
         aria-label="8 精錬の解説を開く"
         onclick="openConching()">
+    </button>
+
+
+    <!-- 9 調温（テンパリング） -->
+
+    <button
+        type="button"
+        class="tempering-link"
+        aria-label="9 調温の解説を開く"
+        onclick="openTempering()">
     </button>
 
 </div>
@@ -863,6 +896,48 @@ body.modal-open {
 </div>
 
 
+
+<!-- =========================
+     9 調温 ポップアップ
+========================= -->
+
+<div
+    id="temperingModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="調温（テンパリング）">
+
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-button"
+            aria-label="閉じる"
+            onclick="closeTempering()">
+            ×
+        </button>
+
+        <picture>
+
+            <!-- スマートフォン用 -->
+            <source
+                media="(max-width: 767px)"
+                srcset="9stempering.png">
+
+            <!-- PC用 -->
+            <img
+                src="9tempering.png"
+                alt="9 調温（テンパリング）の工程解説"
+                class="modal-image">
+
+        </picture>
+
+    </div>
+
+</div>
+
+
 <!-- =========================
      JavaScript
 ========================= -->
@@ -1110,6 +1185,36 @@ function closeConching() {
 
 
 /* =========================
+   9 調温を開く
+========================= */
+
+function openTempering() {
+
+    const modal = document.getElementById("temperingModal");
+
+    modal.classList.add("active");
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+/* =========================
+   9 調温を閉じる
+========================= */
+
+function closeTempering() {
+
+    const modal = document.getElementById("temperingModal");
+
+    modal.classList.remove("active");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+/* =========================
    背景クリックで閉じる
 ========================= */
 
@@ -1209,6 +1314,18 @@ document.getElementById("conchingModal").addEventListener(
 );
 
 
+document.getElementById("temperingModal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeTempering();
+        }
+
+    }
+);
+
+
 /* =========================
    Escキーで閉じる
 ========================= */
@@ -1232,6 +1349,8 @@ document.addEventListener("keydown", function(event) {
         closeRefining();
 
         closeConching();
+
+        closeTempering();
 
     }
 
