@@ -60,7 +60,8 @@ body {
 .mixing-link,
 .refining-link,
 .conching-link,
-.tempering-link {
+.tempering-link,
+.molding-link {
     position: absolute;
     display: block;
     z-index: 2;
@@ -82,7 +83,8 @@ body {
 .mixing-link:hover,
 .refining-link:hover,
 .conching-link:hover,
-.tempering-link:hover {
+.tempering-link:hover,
+.molding-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
@@ -94,7 +96,8 @@ body {
 .mixing-link:focus-visible,
 .refining-link:focus-visible,
 .conching-link:focus-visible,
-.tempering-link:focus-visible {
+.tempering-link:focus-visible,
+.molding-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
@@ -195,6 +198,17 @@ body {
     left: 60.9%;
     top: 46.5%;
     width: 18%;
+    height: 19%;
+}
+
+/* =========================
+   10 充填（モールディング）
+========================= */
+
+.molding-link {
+    left: 81.2%;
+    top: 46.5%;
+    width: 16.5%;
     height: 19%;
 }
 
@@ -389,6 +403,15 @@ body {
         height: 12.5%;
     }
 
+    /* 10 充填（4行目の左端） */
+
+    .molding-link {
+        left: 3.7%;
+        top: 56%;
+        width: 30.5%;
+        height: 12.5%;
+    }
+
     /* ポップアップ */
 
     .modal {
@@ -543,6 +566,16 @@ body.modal-open {
         class="tempering-link"
         aria-label="9 調温の解説を開く"
         onclick="openTempering()">
+    </button>
+
+
+    <!-- 10 充填（モールディング） -->
+
+    <button
+        type="button"
+        class="molding-link"
+        aria-label="10 充填の解説を開く"
+        onclick="openMolding()">
     </button>
 
 </div>
@@ -938,6 +971,48 @@ body.modal-open {
 </div>
 
 
+
+<!-- =========================
+     10 充填 ポップアップ
+========================= -->
+
+<div
+    id="moldingModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="充填（モールディング）">
+
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-button"
+            aria-label="閉じる"
+            onclick="closeMolding()">
+            ×
+        </button>
+
+        <picture>
+
+            <!-- スマートフォン用 -->
+            <source
+                media="(max-width: 767px)"
+                srcset="10smolding.png">
+
+            <!-- PC用 -->
+            <img
+                src="10molding.png"
+                alt="10 充填（モールディング）の工程解説"
+                class="modal-image">
+
+        </picture>
+
+    </div>
+
+</div>
+
+
 <!-- =========================
      JavaScript
 ========================= -->
@@ -1215,6 +1290,36 @@ function closeTempering() {
 
 
 /* =========================
+   10 充填を開く
+========================= */
+
+function openMolding() {
+
+    const modal = document.getElementById("moldingModal");
+
+    modal.classList.add("active");
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+/* =========================
+   10 充填を閉じる
+========================= */
+
+function closeMolding() {
+
+    const modal = document.getElementById("moldingModal");
+
+    modal.classList.remove("active");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+/* =========================
    背景クリックで閉じる
 ========================= */
 
@@ -1326,6 +1431,18 @@ document.getElementById("temperingModal").addEventListener(
 );
 
 
+document.getElementById("moldingModal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeMolding();
+        }
+
+    }
+);
+
+
 /* =========================
    Escキーで閉じる
 ========================= */
@@ -1351,6 +1468,8 @@ document.addEventListener("keydown", function(event) {
         closeConching();
 
         closeTempering();
+
+        closeMolding();
 
     }
 
