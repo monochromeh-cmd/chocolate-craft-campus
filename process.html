@@ -61,7 +61,8 @@ body {
 .refining-link,
 .conching-link,
 .tempering-link,
-.molding-link {
+.molding-link,
+.cooling-link {
     position: absolute;
     display: block;
     z-index: 2;
@@ -84,7 +85,8 @@ body {
 .refining-link:hover,
 .conching-link:hover,
 .tempering-link:hover,
-.molding-link:hover {
+.molding-link:hover,
+.cooling-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
@@ -97,7 +99,8 @@ body {
 .refining-link:focus-visible,
 .conching-link:focus-visible,
 .tempering-link:focus-visible,
-.molding-link:focus-visible {
+.molding-link:focus-visible,
+.cooling-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
@@ -212,6 +215,16 @@ body {
     height: 19%;
 }
 
+/* =========================
+   11 冷却（クーリング）
+========================= */
+
+.cooling-link {
+    left: 2.5%;
+    top: 66.5%;
+    width: 18.5%;
+    height: 17.5%;
+}
 
 /* =========================
    ポップアップ背景
@@ -349,7 +362,7 @@ body {
         height: 12.5%;
     }
 
-    /* 4 分離 */
+    /* 4 分離（ウィノーイング） */
 
     .winnowing-link {
         left: 3.7%;
@@ -367,7 +380,7 @@ body {
         height: 12.5%;
     }
 
-    /* 6 混合 */
+    /* 6 混合（ミキシング） */
 
     .mixing-link {
         left: 64.3%;
@@ -376,7 +389,7 @@ body {
         height: 12.5%;
     }
 
-    /* 7 微細化（3行目の左端） */
+    /* 7 微細化（レファイニング） */
 
     .refining-link {
         left: 3.7%;
@@ -385,7 +398,7 @@ body {
         height: 12.5%;
     }
 
-    /* 8 精錬（3行目の中央） */
+    /* 8 精錬（コンチング） */
 
     .conching-link {
         left: 34%;
@@ -394,7 +407,7 @@ body {
         height: 12.5%;
     }
 
-    /* 9 調温（3行目の右端） */
+    /* 9 調温（テンパリング） */
 
     .tempering-link {
         left: 65.5%;
@@ -403,10 +416,19 @@ body {
         height: 12.5%;
     }
 
-    /* 10 充填（4行目の左端） */
+    /* 10 充填（モールディング） */
 
     .molding-link {
         left: 3.7%;
+        top: 56%;
+        width: 30.5%;
+        height: 12.5%;
+    }
+
+    /* 11 冷却（クーリング） */
+
+    .cooling-link {
+        left: 34%;
         top: 56%;
         width: 30.5%;
         height: 12.5%;
@@ -529,7 +551,7 @@ body.modal-open {
     </button>
 
 
-    <!-- 6 混合 -->
+    <!-- 6 混合（ミキシング） -->
 
     <button
         type="button"
@@ -578,6 +600,16 @@ body.modal-open {
         onclick="openMolding()">
     </button>
 
+
+    <!-- 11 冷却（クーリング） -->
+
+    <button
+        type="button"
+        class="cooling-link"
+        aria-label="11 冷却の解説を開く"
+        onclick="openCooling()">
+    </button>
+
 </div>
 
 
@@ -606,13 +638,11 @@ body.modal-open {
         <picture>
 
             <!-- スマートフォン用 -->
-
             <source
                 media="(max-width: 767px)"
                 srcset="1sreceiving.png">
 
             <!-- PC用 -->
-
             <img
                 src="1receiving.png"
                 alt="原料（カカオ豆）の受け入れ"
@@ -623,7 +653,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -650,13 +679,11 @@ body.modal-open {
         <picture>
 
             <!-- スマートフォン用 -->
-
             <source
                 media="(max-width: 767px)"
                 srcset="2scleaner.png">
 
             <!-- PC用 -->
-
             <img
                 src="2cleaner.png"
                 alt="2 選別（クリーナー）の工程解説"
@@ -667,7 +694,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -694,13 +720,11 @@ body.modal-open {
         <picture>
 
             <!-- スマートフォン用 -->
-
             <source
                 media="(max-width: 767px)"
                 srcset="3sroast.png">
 
             <!-- PC用 -->
-
             <img
                 src="3roast.png"
                 alt="3 ロースト（焙煎）の工程解説"
@@ -711,7 +735,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -727,8 +750,6 @@ body.modal-open {
 
     <div class="modal-content">
 
-        <!-- 閉じるボタン -->
-
         <button
             type="button"
             class="close-button"
@@ -737,18 +758,14 @@ body.modal-open {
             ×
         </button>
 
-        <!-- PC・スマホ画像切り替え -->
-
         <picture>
 
             <!-- スマートフォン用 -->
-
             <source
                 media="(max-width: 767px)"
                 srcset="4swinnowing.png">
 
             <!-- PC用 -->
-
             <img
                 src="4winnowing.png"
                 alt="4 分離（ウィノーイング）の工程解説"
@@ -759,7 +776,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -803,7 +819,6 @@ body.modal-open {
 </div>
 
 
-
 <!-- =========================
      6 混合 ポップアップ
 ========================= -->
@@ -843,7 +858,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -887,7 +901,6 @@ body.modal-open {
 </div>
 
 
-
 <!-- =========================
      8 精錬 ポップアップ
 ========================= -->
@@ -927,7 +940,6 @@ body.modal-open {
     </div>
 
 </div>
-
 
 
 <!-- =========================
@@ -971,7 +983,6 @@ body.modal-open {
 </div>
 
 
-
 <!-- =========================
      10 充填 ポップアップ
 ========================= -->
@@ -1004,6 +1015,47 @@ body.modal-open {
             <img
                 src="10molding.png"
                 alt="10 充填（モールディング）の工程解説"
+                class="modal-image">
+
+        </picture>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     11 冷却 ポップアップ
+========================= -->
+
+<div
+    id="coolingModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="冷却（クーリング）">
+
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-button"
+            aria-label="閉じる"
+            onclick="closeCooling()">
+            ×
+        </button>
+
+        <picture>
+
+            <!-- スマートフォン用 -->
+            <source
+                media="(max-width: 767px)"
+                srcset="11scooling.png">
+
+            <!-- PC用 -->
+            <img
+                src="11cooling.png"
+                alt="11 冷却（クーリング）の工程解説"
                 class="modal-image">
 
         </picture>
@@ -1320,6 +1372,36 @@ function closeMolding() {
 
 
 /* =========================
+   11 冷却を開く
+========================= */
+
+function openCooling() {
+
+    const modal = document.getElementById("coolingModal");
+
+    modal.classList.add("active");
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+/* =========================
+   11 冷却を閉じる
+========================= */
+
+function closeCooling() {
+
+    const modal = document.getElementById("coolingModal");
+
+    modal.classList.remove("active");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+/* =========================
    背景クリックで閉じる
 ========================= */
 
@@ -1443,6 +1525,18 @@ document.getElementById("moldingModal").addEventListener(
 );
 
 
+document.getElementById("coolingModal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeCooling();
+        }
+
+    }
+);
+
+
 /* =========================
    Escキーで閉じる
 ========================= */
@@ -1470,6 +1564,8 @@ document.addEventListener("keydown", function(event) {
         closeTempering();
 
         closeMolding();
+
+        closeCooling();
 
     }
 
