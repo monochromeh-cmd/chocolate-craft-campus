@@ -1,21 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Chocolate Craft Campus｜チョコレートができるまで</title>
-
 <style>
-
-/* =========================
-   全体設定
-========================= */
-
-* {
-    box-sizing: border-box;
-}
+/* ========== 全体設定 ========== */
+* { box-sizing: border-box; }
 
 html, body {
     margin: 0;
@@ -27,14 +18,10 @@ html, body {
 body {
     background: #1b0d04;
     color: #fff;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN",
-                 "Noto Serif JP", serif;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
 }
 
-/* =========================
-   工程画像
-========================= */
-
+/* ========== 工程画像 ========== */
 .process-container {
     position: relative;
     width: 100%;
@@ -48,275 +35,105 @@ body {
     height: auto;
 }
 
-/* =========================
-   共通クリックエリア
-========================= */
-
-.receiving-link,
-.cleaner-link,
-.roast-link,
-.winnowing-link,
-.grinding-link,
-.mixing-link,
-.refining-link,
-.conching-link,
-.tempering-link,
-.molding-link,
-.cooling-link {
+/* ========== 共通クリックエリア ========== */
+.receiving-link, .cleaner-link, .roast-link, .winnowing-link,
+.grinding-link, .mixing-link, .refining-link, .conching-link,
+.tempering-link, .molding-link, .cooling-link, .demolding-link {
     position: absolute;
     display: block;
     z-index: 2;
-
     cursor: pointer;
     background: transparent;
     border: none;
     padding: 0;
     border-radius: 20px;
-
     transition: background 0.2s ease;
 }
 
-.receiving-link:hover,
-.cleaner-link:hover,
-.roast-link:hover,
-.winnowing-link:hover,
-.grinding-link:hover,
-.mixing-link:hover,
-.refining-link:hover,
-.conching-link:hover,
-.tempering-link:hover,
-.molding-link:hover,
-.cooling-link:hover {
+.receiving-link:hover, .cleaner-link:hover, .roast-link:hover, .winnowing-link:hover,
+.grinding-link:hover, .mixing-link:hover, .refining-link:hover, .conching-link:hover,
+.tempering-link:hover, .molding-link:hover, .cooling-link:hover, .demolding-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
-.receiving-link:focus-visible,
-.cleaner-link:focus-visible,
-.roast-link:focus-visible,
-.winnowing-link:focus-visible,
-.grinding-link:focus-visible,
-.mixing-link:focus-visible,
-.refining-link:focus-visible,
-.conching-link:focus-visible,
-.tempering-link:focus-visible,
-.molding-link:focus-visible,
-.cooling-link:focus-visible {
+.receiving-link:focus-visible, .cleaner-link:focus-visible, .roast-link:focus-visible,
+.winnowing-link:focus-visible, .grinding-link:focus-visible, .mixing-link:focus-visible,
+.refining-link:focus-visible, .conching-link:focus-visible, .tempering-link:focus-visible,
+.molding-link:focus-visible, .cooling-link:focus-visible, .demolding-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
 
-/* =========================
-   1 受け入れ
-========================= */
+/* ========== クリック位置（PC） ========== */
+.receiving-link { left: 2.5%;  top: 26%;   width: 18.5%; height: 19%; }   /* 1 */
+.cleaner-link   { left: 22.5%; top: 26%;   width: 18.5%; height: 19%; }   /* 2 */
+.roast-link     { left: 42.5%; top: 26%;   width: 18.5%; height: 19%; }   /* 3 */
+.winnowing-link { left: 61.2%; top: 26%;   width: 18.5%; height: 19%; }   /* 4 */
+.grinding-link  { left: 81.2%; top: 26%;   width: 16.5%; height: 19%; }   /* 5 */
+.mixing-link    { left: 2.5%;  top: 46.5%; width: 18.5%; height: 19%; }   /* 6 */
+.refining-link  { left: 22.5%; top: 46.5%; width: 18.5%; height: 19%; }   /* 7 */
+.conching-link  { left: 42.5%; top: 46.5%; width: 18.5%; height: 19%; }   /* 8 */
+.tempering-link { left: 60.9%; top: 46.5%; width: 18%;   height: 19%; }   /* 9 */
+.molding-link   { left: 81.2%; top: 46.5%; width: 16.5%; height: 19%; }   /* 10 */
+.cooling-link   { left: 2.5%;  top: 66.5%; width: 18.5%; height: 17.5%; } /* 11 */
+.demolding-link { left: 22.5%; top: 66.5%; width: 18.5%; height: 17.5%; } /* 12 型抜 */
 
-.receiving-link {
-    left: 2.5%;
-    top: 26%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   2 選別
-========================= */
-
-.cleaner-link {
-    left: 22.5%;
-    top: 26%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   3 ロースト
-========================= */
-
-.roast-link {
-    left: 42.5%;
-    top: 26%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   4 分離（ウィノーイング）
-========================= */
-
-.winnowing-link {
-    left: 61.2%;
-    top: 26%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   5 磨砕
-========================= */
-
-.grinding-link {
-    left: 81.2%;
-    top: 26%;
-    width: 16.5%;
-    height: 19%;
-}
-
-/* =========================
-   6 混合（ミキシング）
-========================= */
-
-.mixing-link {
-    left: 2.5%;
-    top: 46.5%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   7 微細化（レファイニング）
-========================= */
-
-.refining-link {
-    left: 22.5%;
-    top: 46.5%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   8 精錬（コンチング）
-========================= */
-
-.conching-link {
-    left: 42.5%;
-    top: 46.5%;
-    width: 18.5%;
-    height: 19%;
-}
-
-/* =========================
-   9 調温（テンパリング）
-========================= */
-
-.tempering-link {
-    left: 60.9%;
-    top: 46.5%;
-    width: 18%;
-    height: 19%;
-}
-
-/* =========================
-   10 充填（モールディング）
-========================= */
-
-.molding-link {
-    left: 81.2%;
-    top: 46.5%;
-    width: 16.5%;
-    height: 19%;
-}
-
-/* =========================
-   11 冷却（クーリング）
-========================= */
-
-.cooling-link {
-    left: 2.5%;
-    top: 66.5%;
-    width: 18.5%;
-    height: 17.5%;
-}
-
-/* =========================
-   ポップアップ背景
-========================= */
-
+/* ========== ポップアップ ========== */
 .modal {
     display: none;
     position: fixed;
     z-index: 9999;
-
     inset: 0;
-
     width: 100%;
     height: 100%;
     padding: 25px;
-
     background: rgba(0, 0, 0, 0.88);
-
     justify-content: center;
     align-items: center;
 }
 
-/* 表示状態 */
-
-.modal.active {
-    display: flex;
-}
-
-/* =========================
-   ポップアップ本体
-========================= */
+.modal.active { display: flex; }
 
 .modal-content {
     position: relative;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     width: 100%;
     max-width: 1100px;
     max-height: 94vh;
 }
 
-/* 解説画像 */
-
 .modal-image {
     display: block;
-
     max-width: 100%;
     max-height: 90vh;
-
     width: auto;
     height: auto;
-
     object-fit: contain;
-
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.6);
     border-radius: 4px;
 }
 
-/* =========================
-   閉じるボタン
-========================= */
-
+/* ========== 閉じるボタン ========== */
 .close-button {
     position: absolute;
-
     top: -18px;
     right: -18px;
-
     width: 48px;
     height: 48px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     border: 2px solid #f4cf79;
     border-radius: 50%;
-
     background: #351609;
     color: #fff0c5;
-
     font-size: 32px;
     font-family: Arial, sans-serif;
     font-weight: normal;
-
     cursor: pointer;
-
     z-index: 10;
-
     transition: 0.2s;
 }
 
@@ -325,1254 +142,227 @@ body {
     transform: scale(1.08);
 }
 
-/* =========================
-   スマートフォン
-========================= */
-
+/* ========== スマートフォン ========== */
 @media screen and (max-width: 767px) {
+    .process-container { width: 100%; }
 
-    .process-container {
-        width: 100%;
-    }
+    .receiving-link { left: 3.7%;  top: 17.8%; width: 30.5%; height: 12.5%; } /* 1 */
+    .cleaner-link   { left: 34%;   top: 17.8%; width: 30.5%; height: 12.5%; } /* 2 */
+    .roast-link     { left: 64.3%; top: 17.8%; width: 30.5%; height: 12.5%; } /* 3 */
+    .winnowing-link { left: 3.7%;  top: 28.8%; width: 30.5%; height: 12.5%; } /* 4 */
+    .grinding-link  { left: 34%;   top: 28.8%; width: 30.5%; height: 12.5%; } /* 5 */
+    .mixing-link    { left: 64.3%; top: 28.8%; width: 30.5%; height: 12.5%; } /* 6 */
+    .refining-link  { left: 3.7%;  top: 43%;   width: 30.5%; height: 12.5%; } /* 7 */
+    .conching-link  { left: 34%;   top: 43%;   width: 30.5%; height: 12.5%; } /* 8 */
+    .tempering-link { left: 65.5%; top: 43%;   width: 30%;   height: 12.5%; } /* 9 */
+    .molding-link   { left: 3.7%;  top: 56%;   width: 30.5%; height: 12.5%; } /* 10 */
+    .cooling-link   { left: 34%;   top: 56%;   width: 30.5%; height: 12.5%; } /* 11 */
+    .demolding-link { left: 64.3%; top: 56%;   width: 30.5%; height: 12.5%; } /* 12 型抜 */
 
-    /* 1 受け入れ */
-
-    .receiving-link {
-        left: 3.7%;
-        top: 17.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 2 選別 */
-
-    .cleaner-link {
-        left: 34%;
-        top: 17.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 3 ロースト */
-
-    .roast-link {
-        left: 64.3%;
-        top: 17.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 4 分離（ウィノーイング） */
-
-    .winnowing-link {
-        left: 3.7%;
-        top: 28.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 5 磨砕 */
-
-    .grinding-link {
-        left: 34%;
-        top: 28.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 6 混合（ミキシング） */
-
-    .mixing-link {
-        left: 64.3%;
-        top: 28.8%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 7 微細化（レファイニング） */
-
-    .refining-link {
-        left: 3.7%;
-        top: 43%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 8 精錬（コンチング） */
-
-    .conching-link {
-        left: 34%;
-        top: 43%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 9 調温（テンパリング） */
-
-    .tempering-link {
-        left: 65.5%;
-        top: 43%;
-        width: 30%;
-        height: 12.5%;
-    }
-
-    /* 10 充填（モールディング） */
-
-    .molding-link {
-        left: 3.7%;
-        top: 56%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* 11 冷却（クーリング） */
-
-    .cooling-link {
-        left: 34%;
-        top: 56%;
-        width: 30.5%;
-        height: 12.5%;
-    }
-
-    /* ポップアップ */
-
-    .modal {
-        padding: 12px;
-    }
-
-    .modal-content {
-        width: 100%;
-        max-height: 94vh;
-    }
-
-    .modal-image {
-        max-width: 100%;
-        max-height: 88vh;
-    }
+    .modal { padding: 12px; }
+    .modal-content { width: 100%; max-height: 94vh; }
+    .modal-image { max-width: 100%; max-height: 88vh; }
 
     .close-button {
         top: -12px;
         right: -5px;
-
         width: 42px;
         height: 42px;
-
         font-size: 28px;
     }
-
 }
 
-/* =========================
-   背景スクロール制御
-========================= */
-
-body.modal-open {
-    overflow: hidden;
-}
-
+/* ========== 背景スクロール制御 ========== */
+body.modal-open { overflow: hidden; }
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =========================
-     工程一覧
-========================= -->
-
+<!-- ========== 工程一覧 ========== -->
 <div class="process-container">
-
     <picture>
-
-        <!-- スマートフォン用 -->
-
-        <source
-            media="(max-width: 767px)"
-            srcset="sprocess.png">
-
-        <!-- PC用 -->
-
-        <img
-            src="process.png"
-            alt="チョコレートができるまで"
-            class="process-image">
-
+        <source media="(max-width: 767px)" srcset="sprocess.png">
+        <img src="process.png" alt="チョコレートができるまで" class="process-image">
     </picture>
 
-
-    <!-- 1 受け入れ -->
-
-    <button
-        type="button"
-        class="receiving-link"
-        aria-label="1 受け入れの解説を開く"
-        onclick="openReceiving()">
-    </button>
-
-
-    <!-- 2 選別 -->
-
-    <button
-        type="button"
-        class="cleaner-link"
-        aria-label="2 選別の解説を開く"
-        onclick="openCleaner()">
-    </button>
-
-
-    <!-- 3 ロースト -->
-
-    <button
-        type="button"
-        class="roast-link"
-        aria-label="3 ローストの解説を開く"
-        onclick="openRoast()">
-    </button>
-
-
-    <!-- 4 分離（ウィノーイング） -->
-
-    <button
-        type="button"
-        class="winnowing-link"
-        aria-label="4 分離の解説を開く"
-        onclick="openWinnowing()">
-    </button>
-
-
-    <!-- 5 磨砕 -->
-
-    <button
-        type="button"
-        class="grinding-link"
-        aria-label="5 磨砕の解説を開く"
-        onclick="openGrinding()">
-    </button>
-
-
-    <!-- 6 混合（ミキシング） -->
-
-    <button
-        type="button"
-        class="mixing-link"
-        aria-label="6 混合の解説を開く"
-        onclick="openMixing()">
-    </button>
-
-
-    <!-- 7 微細化（レファイニング） -->
-
-    <button
-        type="button"
-        class="refining-link"
-        aria-label="7 微細化の解説を開く"
-        onclick="openRefining()">
-    </button>
-
-
-    <!-- 8 精錬（コンチング） -->
-
-    <button
-        type="button"
-        class="conching-link"
-        aria-label="8 精錬の解説を開く"
-        onclick="openConching()">
-    </button>
-
-
-    <!-- 9 調温（テンパリング） -->
-
-    <button
-        type="button"
-        class="tempering-link"
-        aria-label="9 調温の解説を開く"
-        onclick="openTempering()">
-    </button>
-
-
-    <!-- 10 充填（モールディング） -->
-
-    <button
-        type="button"
-        class="molding-link"
-        aria-label="10 充填の解説を開く"
-        onclick="openMolding()">
-    </button>
-
-
-    <!-- 11 冷却（クーリング） -->
-
-    <button
-        type="button"
-        class="cooling-link"
-        aria-label="11 冷却の解説を開く"
-        onclick="openCooling()">
-    </button>
-
+    <button type="button" class="receiving-link" aria-label="1 受け入れの解説を開く" onclick="openModal('receivingModal')"></button>
+    <button type="button" class="cleaner-link" aria-label="2 選別の解説を開く" onclick="openModal('cleanerModal')"></button>
+    <button type="button" class="roast-link" aria-label="3 ローストの解説を開く" onclick="openModal('roastModal')"></button>
+    <button type="button" class="winnowing-link" aria-label="4 分離の解説を開く" onclick="openModal('winnowingModal')"></button>
+    <button type="button" class="grinding-link" aria-label="5 磨砕の解説を開く" onclick="openModal('grindingModal')"></button>
+    <button type="button" class="mixing-link" aria-label="6 混合の解説を開く" onclick="openModal('mixingModal')"></button>
+    <button type="button" class="refining-link" aria-label="7 微細化の解説を開く" onclick="openModal('refiningModal')"></button>
+    <button type="button" class="conching-link" aria-label="8 精錬の解説を開く" onclick="openModal('conchingModal')"></button>
+    <button type="button" class="tempering-link" aria-label="9 調温の解説を開く" onclick="openModal('temperingModal')"></button>
+    <button type="button" class="molding-link" aria-label="10 充填の解説を開く" onclick="openModal('moldingModal')"></button>
+    <button type="button" class="cooling-link" aria-label="11 冷却の解説を開く" onclick="openModal('coolingModal')"></button>
+    <button type="button" class="demolding-link" aria-label="12 型抜の解説を開く" onclick="openModal('demoldingModal')"></button>
 </div>
 
-
-
-<!-- =========================
-     1 受け入れ ポップアップ
-========================= -->
-
-<div
-    id="receivingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="原料（カカオ豆）の受け入れ">
-
+<!-- ========== 1 受け入れ ========== -->
+<div id="receivingModal" class="modal" role="dialog" aria-modal="true" aria-label="原料（カカオ豆）の受け入れ">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeReceiving()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="1sreceiving.png">
-
-            <!-- PC用 -->
-            <img
-                src="1receiving.png"
-                alt="原料（カカオ豆）の受け入れ"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="1sreceiving.png">
+            <img src="1receiving.png" alt="原料（カカオ豆）の受け入れ" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     2 選別 ポップアップ
-========================= -->
-
-<div
-    id="cleanerModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="カカオ豆の選別（クリーナー）">
-
+<!-- ========== 2 選別 ========== -->
+<div id="cleanerModal" class="modal" role="dialog" aria-modal="true" aria-label="カカオ豆の選別（クリーナー）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeCleaner()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="2scleaner.png">
-
-            <!-- PC用 -->
-            <img
-                src="2cleaner.png"
-                alt="2 選別（クリーナー）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="2scleaner.png">
+            <img src="2cleaner.png" alt="2 選別（クリーナー）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     3 ロースト ポップアップ
-========================= -->
-
-<div
-    id="roastModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="カカオ豆のロースト（焙煎）">
-
+<!-- ========== 3 ロースト ========== -->
+<div id="roastModal" class="modal" role="dialog" aria-modal="true" aria-label="カカオ豆のロースト（焙煎）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeRoast()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="3sroast.png">
-
-            <!-- PC用 -->
-            <img
-                src="3roast.png"
-                alt="3 ロースト（焙煎）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="3sroast.png">
+            <img src="3roast.png" alt="3 ロースト（焙煎）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     4 分離 ポップアップ
-========================= -->
-
-<div
-    id="winnowingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="カカオ豆の分離（ウィノーイング）">
-
+<!-- ========== 4 分離 ========== -->
+<div id="winnowingModal" class="modal" role="dialog" aria-modal="true" aria-label="カカオ豆の分離（ウィノーイング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeWinnowing()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="4swinnowing.png">
-
-            <!-- PC用 -->
-            <img
-                src="4winnowing.png"
-                alt="4 分離（ウィノーイング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="4swinnowing.png">
+            <img src="4winnowing.png" alt="4 分離（ウィノーイング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     5 磨砕 ポップアップ
-========================= -->
-
-<div
-    id="grindingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="カカオニブの磨砕">
-
+<!-- ========== 5 磨砕 ========== -->
+<div id="grindingModal" class="modal" role="dialog" aria-modal="true" aria-label="カカオニブの磨砕">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeGrinding()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="5sgrinding.png">
-
-            <!-- PC用 -->
-            <img
-                src="5grinding.png"
-                alt="5 磨砕（グラインディング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="5sgrinding.png">
+            <img src="5grinding.png" alt="5 磨砕（グラインディング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     6 混合 ポップアップ
-========================= -->
-
-<div
-    id="mixingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="混合（ミキシング）">
-
+<!-- ========== 6 混合 ========== -->
+<div id="mixingModal" class="modal" role="dialog" aria-modal="true" aria-label="混合（ミキシング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeMixing()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="6smixing.png">
-
-            <!-- PC用 -->
-            <img
-                src="6mixing.png"
-                alt="6 混合（ミキシング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="6smixing.png">
+            <img src="6mixing.png" alt="6 混合（ミキシング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     7 微細化 ポップアップ
-========================= -->
-
-<div
-    id="refiningModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="微細化（レファイニング）">
-
+<!-- ========== 7 微細化 ========== -->
+<div id="refiningModal" class="modal" role="dialog" aria-modal="true" aria-label="微細化（レファイニング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeRefining()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="7srefining.png">
-
-            <!-- PC用 -->
-            <img
-                src="7refining.png"
-                alt="7 微細化（レファイニング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="7srefining.png">
+            <img src="7refining.png" alt="7 微細化（レファイニング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     8 精錬 ポップアップ
-========================= -->
-
-<div
-    id="conchingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="精錬（コンチング）">
-
+<!-- ========== 8 精錬 ========== -->
+<div id="conchingModal" class="modal" role="dialog" aria-modal="true" aria-label="精錬（コンチング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeConching()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="8sconching.png">
-
-            <!-- PC用 -->
-            <img
-                src="8conching.png"
-                alt="8 精錬（コンチング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="8sconching.png">
+            <img src="8conching.png" alt="8 精錬（コンチング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     9 調温 ポップアップ
-========================= -->
-
-<div
-    id="temperingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="調温（テンパリング）">
-
+<!-- ========== 9 調温 ========== -->
+<div id="temperingModal" class="modal" role="dialog" aria-modal="true" aria-label="調温（テンパリング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeTempering()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="9stempering.png">
-
-            <!-- PC用 -->
-            <img
-                src="9tempering.png"
-                alt="9 調温（テンパリング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="9stempering.png">
+            <img src="9tempering.png" alt="9 調温（テンパリング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     10 充填 ポップアップ
-========================= -->
-
-<div
-    id="moldingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="充填（モールディング）">
-
+<!-- ========== 10 充填 ========== -->
+<div id="moldingModal" class="modal" role="dialog" aria-modal="true" aria-label="充填（モールディング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeMolding()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="10smolding.png">
-
-            <!-- PC用 -->
-            <img
-                src="10molding.png"
-                alt="10 充填（モールディング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="10smolding.png">
+            <img src="10molding.png" alt="10 充填（モールディング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     11 冷却 ポップアップ
-========================= -->
-
-<div
-    id="coolingModal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="冷却（クーリング）">
-
+<!-- ========== 11 冷却 ========== -->
+<div id="coolingModal" class="modal" role="dialog" aria-modal="true" aria-label="冷却（クーリング）">
     <div class="modal-content">
-
-        <button
-            type="button"
-            class="close-button"
-            aria-label="閉じる"
-            onclick="closeCooling()">
-            ×
-        </button>
-
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
         <picture>
-
-            <!-- スマートフォン用 -->
-            <source
-                media="(max-width: 767px)"
-                srcset="11scooling.png">
-
-            <!-- PC用 -->
-            <img
-                src="11cooling.png"
-                alt="11 冷却（クーリング）の工程解説"
-                class="modal-image">
-
+            <source media="(max-width: 767px)" srcset="11scooling.png">
+            <img src="11cooling.png" alt="11 冷却（クーリング）の工程解説" class="modal-image">
         </picture>
-
     </div>
-
 </div>
 
+<!-- ========== 12 型抜 ========== -->
+<div id="demoldingModal" class="modal" role="dialog" aria-modal="true" aria-label="型抜（デモールダー）">
+    <div class="modal-content">
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
+        <picture>
+            <source media="(max-width: 767px)" srcset="12sdemolding.png">
+            <img src="12demolding.png" alt="12 型抜（デモールダー）の工程解説" class="modal-image">
+        </picture>
+    </div>
+</div>
 
-<!-- =========================
-     JavaScript
-========================= -->
-
+<!-- ========== JavaScript ========== -->
 <script>
-
-/* =========================
-   1 受け入れを開く
-========================= */
-
-function openReceiving() {
-
-    const modal = document.getElementById("receivingModal");
-
-    modal.classList.add("active");
-
+/* ポップアップを開く */
+function openModal(id) {
+    document.getElementById(id).classList.add("active");
     document.body.classList.add("modal-open");
-
 }
 
-
-/* =========================
-   1 受け入れを閉じる
-========================= */
-
-function closeReceiving() {
-
-    const modal = document.getElementById("receivingModal");
-
+/* ポップアップを閉じる */
+function closeModal(modal) {
     modal.classList.remove("active");
-
     document.body.classList.remove("modal-open");
-
 }
 
-
-/* =========================
-   2 選別を開く
-========================= */
-
-function openCleaner() {
-
-    const modal = document.getElementById("cleanerModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   2 選別を閉じる
-========================= */
-
-function closeCleaner() {
-
-    const modal = document.getElementById("cleanerModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   3 ローストを開く
-========================= */
-
-function openRoast() {
-
-    const modal = document.getElementById("roastModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   3 ローストを閉じる
-========================= */
-
-function closeRoast() {
-
-    const modal = document.getElementById("roastModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   4 分離を開く
-========================= */
-
-function openWinnowing() {
-
-    const modal = document.getElementById("winnowingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   4 分離を閉じる
-========================= */
-
-function closeWinnowing() {
-
-    const modal = document.getElementById("winnowingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   5 磨砕を開く
-========================= */
-
-function openGrinding() {
-
-    const modal = document.getElementById("grindingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   5 磨砕を閉じる
-========================= */
-
-function closeGrinding() {
-
-    const modal = document.getElementById("grindingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   6 混合を開く
-========================= */
-
-function openMixing() {
-
-    const modal = document.getElementById("mixingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   6 混合を閉じる
-========================= */
-
-function closeMixing() {
-
-    const modal = document.getElementById("mixingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   7 微細化を開く
-========================= */
-
-function openRefining() {
-
-    const modal = document.getElementById("refiningModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   7 微細化を閉じる
-========================= */
-
-function closeRefining() {
-
-    const modal = document.getElementById("refiningModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   8 精錬を開く
-========================= */
-
-function openConching() {
-
-    const modal = document.getElementById("conchingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   8 精錬を閉じる
-========================= */
-
-function closeConching() {
-
-    const modal = document.getElementById("conchingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   9 調温を開く
-========================= */
-
-function openTempering() {
-
-    const modal = document.getElementById("temperingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   9 調温を閉じる
-========================= */
-
-function closeTempering() {
-
-    const modal = document.getElementById("temperingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   10 充填を開く
-========================= */
-
-function openMolding() {
-
-    const modal = document.getElementById("moldingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   10 充填を閉じる
-========================= */
-
-function closeMolding() {
-
-    const modal = document.getElementById("moldingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   11 冷却を開く
-========================= */
-
-function openCooling() {
-
-    const modal = document.getElementById("coolingModal");
-
-    modal.classList.add("active");
-
-    document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   11 冷却を閉じる
-========================= */
-
-function closeCooling() {
-
-    const modal = document.getElementById("coolingModal");
-
-    modal.classList.remove("active");
-
-    document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   背景クリックで閉じる
-========================= */
-
-document.getElementById("receivingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeReceiving();
+/* ×ボタンと背景クリックで閉じる */
+document.querySelectorAll(".modal").forEach(function(modal) {
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal || event.target.closest(".close-button")) {
+            closeModal(modal);
         }
-
-    }
-);
-
-
-document.getElementById("cleanerModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeCleaner();
-        }
-
-    }
-);
-
-
-document.getElementById("roastModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeRoast();
-        }
-
-    }
-);
-
-
-document.getElementById("winnowingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeWinnowing();
-        }
-
-    }
-);
-
-
-document.getElementById("grindingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeGrinding();
-        }
-
-    }
-);
-
-
-document.getElementById("mixingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeMixing();
-        }
-
-    }
-);
-
-
-document.getElementById("refiningModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeRefining();
-        }
-
-    }
-);
-
-
-document.getElementById("conchingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeConching();
-        }
-
-    }
-);
-
-
-document.getElementById("temperingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeTempering();
-        }
-
-    }
-);
-
-
-document.getElementById("moldingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeMolding();
-        }
-
-    }
-);
-
-
-document.getElementById("coolingModal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-            closeCooling();
-        }
-
-    }
-);
-
-
-/* =========================
-   Escキーで閉じる
-========================= */
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-
-        closeReceiving();
-
-        closeCleaner();
-
-        closeRoast();
-
-        closeWinnowing();
-
-        closeGrinding();
-
-        closeMixing();
-
-        closeRefining();
-
-        closeConching();
-
-        closeTempering();
-
-        closeMolding();
-
-        closeCooling();
-
-    }
-
+    });
 });
 
+/* Escキーで閉じる */
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".modal.active").forEach(closeModal);
+    }
+});
 </script>
-
 
 </body>
 </html>
+
