@@ -38,7 +38,8 @@ body {
 /* ========== 共通クリックエリア ========== */
 .receiving-link, .cleaner-link, .roast-link, .winnowing-link,
 .grinding-link, .mixing-link, .refining-link, .conching-link,
-.tempering-link, .molding-link, .cooling-link, .demolding-link {
+.tempering-link, .molding-link, .cooling-link, .demolding-link,
+.inspection-link {
     position: absolute;
     display: block;
     z-index: 2;
@@ -52,14 +53,16 @@ body {
 
 .receiving-link:hover, .cleaner-link:hover, .roast-link:hover, .winnowing-link:hover,
 .grinding-link:hover, .mixing-link:hover, .refining-link:hover, .conching-link:hover,
-.tempering-link:hover, .molding-link:hover, .cooling-link:hover, .demolding-link:hover {
+.tempering-link:hover, .molding-link:hover, .cooling-link:hover, .demolding-link:hover,
+.inspection-link:hover {
     background: rgba(255, 211, 105, 0.10);
 }
 
 .receiving-link:focus-visible, .cleaner-link:focus-visible, .roast-link:focus-visible,
 .winnowing-link:focus-visible, .grinding-link:focus-visible, .mixing-link:focus-visible,
 .refining-link:focus-visible, .conching-link:focus-visible, .tempering-link:focus-visible,
-.molding-link:focus-visible, .cooling-link:focus-visible, .demolding-link:focus-visible {
+.molding-link:focus-visible, .cooling-link:focus-visible, .demolding-link:focus-visible,
+.inspection-link:focus-visible {
     outline: 3px solid #ffda83;
     outline-offset: 3px;
 }
@@ -77,6 +80,7 @@ body {
 .molding-link   { left: 81.2%; top: 46.5%; width: 16.5%; height: 19%; }   /* 10 */
 .cooling-link   { left: 2.5%;  top: 66.5%; width: 18.5%; height: 17.5%; } /* 11 */
 .demolding-link { left: 22.5%; top: 66.5%; width: 18.5%; height: 17.5%; } /* 12 型抜 */
+.inspection-link { left: 41.8%; top: 66.5%; width: 16.8%; height: 17.5%; } /* 13 検査・梱包 */
 
 /* ========== ポップアップ ========== */
 .modal {
@@ -158,6 +162,7 @@ body {
     .molding-link   { left: 3.7%;  top: 56%;   width: 30.5%; height: 12.5%; } /* 10 */
     .cooling-link   { left: 34%;   top: 56%;   width: 30.5%; height: 12.5%; } /* 11 */
     .demolding-link { left: 64.3%; top: 56%;   width: 30.5%; height: 12.5%; } /* 12 型抜 */
+    .inspection-link { left: 17.8%; top: 69.8%; width: 29%; height: 12.8%; } /* 13 検査・梱包 */
 
     .modal { padding: 12px; }
     .modal-content { width: 100%; max-height: 94vh; }
@@ -198,6 +203,7 @@ body.modal-open { overflow: hidden; }
     <button type="button" class="molding-link" aria-label="10 充填の解説を開く" onclick="openModal('moldingModal')"></button>
     <button type="button" class="cooling-link" aria-label="11 冷却の解説を開く" onclick="openModal('coolingModal')"></button>
     <button type="button" class="demolding-link" aria-label="12 型抜の解説を開く" onclick="openModal('demoldingModal')"></button>
+    <button type="button" class="inspection-link" aria-label="13 検査・梱包の解説を開く" onclick="openModal('inspectionModal')"></button>
 </div>
 
 <!-- ========== 1 受け入れ ========== -->
@@ -332,6 +338,17 @@ body.modal-open { overflow: hidden; }
     </div>
 </div>
 
+<!-- ========== 13 検査・梱包 ========== -->
+<div id="inspectionModal" class="modal" role="dialog" aria-modal="true" aria-label="検査・梱包">
+    <div class="modal-content">
+        <button type="button" class="close-button" aria-label="閉じる">×</button>
+        <picture>
+            <source media="(max-width: 767px)" srcset="13sinspectionpacking.png">
+            <img src="13inspectionpacking.png" alt="13 検査・梱包の工程解説" class="modal-image">
+        </picture>
+    </div>
+</div>
+
 <!-- ========== JavaScript ========== -->
 <script>
 /* ポップアップを開く */
@@ -365,4 +382,5 @@ document.addEventListener("keydown", function(event) {
 
 </body>
 </html>
+
 
