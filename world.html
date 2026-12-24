@@ -6,7 +6,7 @@
   <title>The World of Chocolate｜チョコレートの世界</title>
 
   <style>
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -16,8 +16,7 @@
       background: #1b0d04;
     }
 
-    .world-page,
-    .cacao-page {
+    .world-page {
       position: relative;
       width: 100%;
       max-width: 1536px;
@@ -25,47 +24,14 @@
       line-height: 0;
     }
 
-    .world-image,
-    .cacao-image {
+    .world-image {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    /* 「カカオの話」画面は、通常は非表示 */
-    .cacao-page {
-      display: none;
-    }
-
-    /* URLが #cacao のときに表示 */
-    .cacao-page:target {
-      display: block;
-    }
-
-    /* 「カカオの話」を表示している間は、トップ画面を隠す */
-    .cacao-page:target ~ .world-page {
-      display: none;
-    }
-
-    /* 戻るボタン */
-    .back-link {
-      position: absolute;
-      top: 1.5%;
-      left: 2%;
-      z-index: 10;
-      padding: 8px 14px;
-      border: 1px solid #ffcf75;
-      border-radius: 999px;
-      background: rgba(27, 13, 4, 0.8);
-      color: #ffe7b8;
-      font-family: serif;
-      font-size: 14px;
-      line-height: 1.4;
-      text-decoration: none;
-    }
-
-    /* クリック範囲の共通設定 */
-    .area-link {
+    /* クリック領域の共通スタイル */
+    .hotspot {
       position: absolute;
       display: block;
       z-index: 5;
@@ -73,21 +39,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .area-link:focus-visible,
-    .back-link:focus-visible {
-      outline: 3px solid #ffcf75;
-      outline-offset: 3px;
-    }
-
-    /* PC版：カカオの話 */
+    /* PC版「カカオの話」（左カード） */
     .cacao-link-pc {
-      left: 3.0%;
+      left: 3.1%;
       top: 30.7%;
-      width: 30.6%;
+      width: 30.5%;
       height: 59.0%;
     }
 
-    /* PC版：チョコレートができるまで */
+    /* PC版「チョコレートができるまで」（中央カード） */
     .process-link-pc {
       left: 34.9%;
       top: 30.7%;
@@ -101,68 +61,125 @@
       display: none;
     }
 
+    .hotspot:focus-visible {
+      outline: 3px solid #ffcf75;
+      outline-offset: 3px;
+    }
+
     /* スマートフォン版 */
     @media (max-width: 700px) {
+      .world-page {
+        max-width: 100%;
+      }
 
+      /* PC版リンクを非表示 */
       .cacao-link-pc,
       .process-link-pc {
         display: none;
       }
 
-      /* スマホ版：カカオの話 */
+      /* スマホ版「カカオの話」（1段目カード） */
       .cacao-link-sp {
         display: block;
-        left: 4.6%;
-        top: 25.5%;
-        width: 90.9%;
-        height: 21.5%;
+        left: 4.4%;
+        top: 25.3%;
+        width: 91.2%;
+        height: 20.9%;
       }
 
-      /* スマホ版：チョコレートができるまで */
+      /* スマホ版「チョコレートができるまで」（2段目カード） */
       .process-link-sp {
         display: block;
-        left: 4.6%;
-        top: 48.2%;
-        width: 90.9%;
-        height: 21.5%;
+        left: 4.4%;
+        top: 46.9%;
+        width: 88.8%;
+        height: 20.9%;
       }
+    }
+
+    /* カカオの話モーダル */
+    .cacao-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 5, 2, 0.86);
+    }
+
+    .cacao-modal.is-open {
+      display: flex;
+    }
+
+    .cacao-modal__inner {
+      position: relative;
+      max-width: min(960px, 94vw);
+      max-height: 90vh;
+      line-height: 0;
+    }
+
+    .cacao-modal__img {
+      display: block;
+      max-width: 100%;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .cacao-modal__close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #ffcf75;
+      border-radius: 999px;
+      background: #1b0d04;
+      color: #ffcf75;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cacao-modal__close:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- カカオの話（.world-page より前に置いてください） -->
-  <section class="cacao-page" id="cacao">
-
-    <picture>
-      <source media="(max-width: 700px)" srcset="scacao.png">
-      <img class="cacao-image" src="cacao.png" alt="カカオの話">
-    </picture>
-
-    <a class="back-link" href="#world">← 戻る</a>
-
-  </section>
-
-  <!-- トップ画面 -->
-  <main class="world-page" id="world">
+  <main class="world-page">
 
     <!-- PC版・スマートフォン版の画像切り替え -->
     <picture>
-      <source media="(max-width: 700px)" srcset="sworld.png">
-      <img class="world-image" src="world.png" alt="The World of Chocolate">
+      <source
+        media="(max-width: 700px)"
+        srcset="sworld.png"
+      >
+      <img
+        class="world-image"
+        src="world.png"
+        alt="The World of Chocolate"
+      >
     </picture>
 
     <!-- PC版リンク -->
     <a
-      class="area-link cacao-link-pc"
+      class="hotspot cacao-link-pc"
       href="#cacao"
+      data-cacao-trigger
       aria-label="カカオの話"
       title="カカオの話"
     ></a>
 
     <a
-      class="area-link process-link-pc"
+      class="hotspot process-link-pc"
       href="process.html"
       aria-label="チョコレートができるまで"
       title="チョコレートができるまで"
@@ -170,20 +187,110 @@
 
     <!-- スマートフォン版リンク -->
     <a
-      class="area-link cacao-link-sp"
+      class="hotspot cacao-link-sp"
       href="#cacao"
+      data-cacao-trigger
       aria-label="カカオの話"
       title="カカオの話"
     ></a>
 
     <a
-      class="area-link process-link-sp"
+      class="hotspot process-link-sp"
       href="process.html"
       aria-label="チョコレートができるまで"
       title="チョコレートができるまで"
     ></a>
 
   </main>
+
+  <!-- カカオの話 画像表示モーダル -->
+  <div
+    class="cacao-modal"
+    id="cacaoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="カカオの話"
+    hidden
+  >
+    <div class="cacao-modal__inner">
+      <button
+        type="button"
+        class="cacao-modal__close"
+        id="cacaoModalClose"
+        aria-label="閉じる"
+        title="閉じる"
+      >&times;</button>
+      <img
+        id="cacaoModalImg"
+        class="cacao-modal__img"
+        src=""
+        alt="カカオの話"
+      >
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mediaQuery = window.matchMedia('(max-width: 700px)');
+      const triggers = document.querySelectorAll('[data-cacao-trigger]');
+      const modal = document.getElementById('cacaoModal');
+      const modalImg = document.getElementById('cacaoModalImg');
+      const closeBtn = document.getElementById('cacaoModalClose');
+      let lastFocused = null;
+
+      function getCacaoImageSrc() {
+        return mediaQuery.matches ? 'scacao.png' : 'cacao.png';
+      }
+
+      function openModal(triggerEl) {
+        lastFocused = triggerEl || null;
+        modalImg.src = getCacaoImageSrc();
+        modal.hidden = false;
+        modal.classList.add('is-open');
+        document.documentElement.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+        modalImg.src = '';
+        document.documentElement.style.overflow = '';
+        if (lastFocused) {
+          lastFocused.focus();
+          lastFocused = null;
+        }
+      }
+
+      triggers.forEach((el) => {
+        el.addEventListener('click', (event) => {
+          event.preventDefault();
+          openModal(el);
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.hidden) {
+          closeModal();
+        }
+      });
+
+      // モーダルを開いたまま画面幅が700pxをまたいだ場合も追従
+      mediaQuery.addEventListener('change', () => {
+        if (!modal.hidden) {
+          modalImg.src = getCacaoImageSrc();
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
