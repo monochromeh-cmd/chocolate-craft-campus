@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -17,7 +16,8 @@
       background: #1b0d04;
     }
 
-    .world-page {
+    .world-page,
+    .cacao-page {
       position: relative;
       width: 100%;
       max-width: 1536px;
@@ -25,59 +25,106 @@
       line-height: 0;
     }
 
-    .world-image {
+    .world-image,
+    .cacao-image {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    /* PC版リンク */
-    .process-link-pc {
+    /* 「カカオの話」画面は、通常は非表示 */
+    .cacao-page {
+      display: none;
+    }
+
+    /* URLが #cacao のときに表示 */
+    .cacao-page:target {
+      display: block;
+    }
+
+    /* 「カカオの話」を表示している間は、トップ画面を隠す */
+    .cacao-page:target ~ .world-page {
+      display: none;
+    }
+
+    /* 戻るボタン */
+    .back-link {
       position: absolute;
-      left: 34.9%;
-      top: 30.7%;
-      width: 30.5%;
-      height: 59.0%;
+      top: 1.5%;
+      left: 2%;
+      z-index: 10;
+      padding: 8px 14px;
+      border: 1px solid #ffcf75;
+      border-radius: 999px;
+      background: rgba(27, 13, 4, 0.8);
+      color: #ffe7b8;
+      font-family: serif;
+      font-size: 14px;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    /* クリック範囲の共通設定 */
+    .area-link {
+      position: absolute;
       display: block;
       z-index: 5;
       border-radius: 14px;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* スマホ版リンクはPCでは非表示 */
-    .process-link-sp {
-      display: none;
-    }
-
-    .process-link-pc:focus-visible,
-    .process-link-sp:focus-visible {
+    .area-link:focus-visible,
+    .back-link:focus-visible {
       outline: 3px solid #ffcf75;
       outline-offset: 3px;
+    }
+
+    /* PC版：カカオの話 */
+    .cacao-link-pc {
+      left: 3.0%;
+      top: 30.7%;
+      width: 30.6%;
+      height: 59.0%;
+    }
+
+    /* PC版：チョコレートができるまで */
+    .process-link-pc {
+      left: 34.9%;
+      top: 30.7%;
+      width: 30.5%;
+      height: 59.0%;
+    }
+
+    /* スマホ版リンクはPCでは非表示 */
+    .cacao-link-sp,
+    .process-link-sp {
+      display: none;
     }
 
     /* スマートフォン版 */
     @media (max-width: 700px) {
 
-      .world-page {
-        max-width: 100%;
-      }
-
-      /* PC版リンクを非表示 */
+      .cacao-link-pc,
       .process-link-pc {
         display: none;
       }
 
-      /* スマホ版リンク */
-      .process-link-sp {
-        position: absolute;
-        left: 4.4%;
-        top: 46.9%;
-        width: 88.8%;
-        height: 20.9%;
+      /* スマホ版：カカオの話 */
+      .cacao-link-sp {
         display: block;
-        z-index: 5;
-        border-radius: 14px;
-        -webkit-tap-highlight-color: transparent;
+        left: 4.6%;
+        top: 25.5%;
+        width: 90.9%;
+        height: 21.5%;
+      }
+
+      /* スマホ版：チョコレートができるまで */
+      .process-link-sp {
+        display: block;
+        left: 4.6%;
+        top: 48.2%;
+        width: 90.9%;
+        height: 21.5%;
       }
     }
   </style>
@@ -85,25 +132,37 @@
 
 <body>
 
-  <main class="world-page">
+  <!-- カカオの話（.world-page より前に置いてください） -->
+  <section class="cacao-page" id="cacao">
+
+    <picture>
+      <source media="(max-width: 700px)" srcset="scacao.png">
+      <img class="cacao-image" src="cacao.png" alt="カカオの話">
+    </picture>
+
+    <a class="back-link" href="#world">← 戻る</a>
+
+  </section>
+
+  <!-- トップ画面 -->
+  <main class="world-page" id="world">
 
     <!-- PC版・スマートフォン版の画像切り替え -->
     <picture>
-      <source
-        media="(max-width: 700px)"
-        srcset="sworld.png"
-      >
-
-      <img
-        class="world-image"
-        src="world.png"
-        alt="The World of Chocolate"
-      >
+      <source media="(max-width: 700px)" srcset="sworld.png">
+      <img class="world-image" src="world.png" alt="The World of Chocolate">
     </picture>
 
     <!-- PC版リンク -->
     <a
-      class="process-link-pc"
+      class="area-link cacao-link-pc"
+      href="#cacao"
+      aria-label="カカオの話"
+      title="カカオの話"
+    ></a>
+
+    <a
+      class="area-link process-link-pc"
       href="process.html"
       aria-label="チョコレートができるまで"
       title="チョコレートができるまで"
@@ -111,7 +170,14 @@
 
     <!-- スマートフォン版リンク -->
     <a
-      class="process-link-sp"
+      class="area-link cacao-link-sp"
+      href="#cacao"
+      aria-label="カカオの話"
+      title="カカオの話"
+    ></a>
+
+    <a
+      class="area-link process-link-sp"
       href="process.html"
       aria-label="チョコレートができるまで"
       title="チョコレートができるまで"
