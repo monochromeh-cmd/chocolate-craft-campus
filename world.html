@@ -112,6 +112,10 @@
     .cacao-modal.is-open {
       display: flex;
     }
+  /* 非表示状態を確実に維持 */
+.cacao-modal[hidden] {
+    display: none;
+}
 
     .cacao-modal__inner {
       position: relative;
