@@ -362,12 +362,12 @@ body {
 
     <!-- チョコレートの世界 -->
 
-    <a
-        href="#"
-        class="category-link world-link"
-        id="worldLink"
-        aria-label="チョコレートの世界">
-    </a>
+<a
+    href="world.html"
+    class="category-link world-link"
+    id="worldLink"
+    aria-label="チョコレートの世界">
+</a>
 
 
     <!-- チョコレートの歴史 -->
@@ -580,7 +580,7 @@ worldLink.addEventListener("click", function(event) {
 
     event.preventDefault();
 
-    showDetailScreen(worldScreen);
+    window.location.href = "world.html";
 
 });
 
