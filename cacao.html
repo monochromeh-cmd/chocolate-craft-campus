@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カカオの話｜The World of Chocolate</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #1b0d04;
+    }
+
+    .cacao-page {
+      position: relative;
+      width: 100%;
+      max-width: 1536px;
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .cacao-page__image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 「カカオの学名」クリック領域（PC版） */
+    .gakumei-link {
+      position: absolute;
+      left: 8.3%;
+      top: 49.8%;
+      width: 22.5%;
+      height: 32.7%;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gakumei-link:hover {
+      box-shadow: 0 0 24px 6px rgba(255, 207, 117, 0.7);
+    }
+
+    /* 「カカオの学名」クリック領域（スマホ版） */
+    @media (max-width: 700px) {
+      .gakumei-link {
+        left: 9.8%;
+        top: 23.8%;
+        width: 38.1%;
+        height: 24.2%;
+      }
+    }
+
+    /* 戻るボタン */
+    .back-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      padding: 8px 16px;
+      border: 2px solid #ffcf75;
+      border-radius: 999px;
+      background: rgba(27, 13, 4, 0.9);
+      color: #ffcf75;
+      font: 14px/1.4 sans-serif;
+      text-decoration: none;
+    }
+
+    /* 学名のポップアップ */
+    .modal {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: none;
+      max-height: none;
+      line-height: 0;
+      overflow: visible;
+    }
+
+    .modal::backdrop {
+      background: rgba(10, 5, 2, 0.86);
+    }
+
+    .modal img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 94vw;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-radius: 10px;
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #ffcf75;
+      border-radius: 999px;
+      background: #1b0d04;
+      color: #ffcf75;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    html:has(.modal[open]) { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+
+  <main class="cacao-page">
+    <picture>
+      <source media="(max-width: 700px)" srcset="scacao.png">
+      <img class="cacao-page__image" src="cacao.png" alt="カカオの話">
+    </picture>
+
+    <a
+      class="gakumei-link"
+      id="gakumeiLink"
+      href="gakumei.png"
+      aria-label="カカオの学名"
+      title="カカオの学名"
+    ></a>
+  </main>
+
+  <a class="back-link" href="world.html">← 戻る</a>
+
+  <dialog class="modal" id="gakumeiModal" aria-label="カカオの学名">
+    <button type="button" class="modal__close" id="gakumeiClose" aria-label="閉じる">&times;</button>
+    <picture>
+      <source media="(max-width: 700px)" srcset="sgakumei.png">
+      <img src="gakumei.png" alt="カカオの学名 Theobroma cacao Linne。「神々の食べ物」という意味が込められています。">
+    </picture>
+  </dialog>
+
+  <script>
+    (function () {
+      const link = document.getElementById('gakumeiLink');
+      const modal = document.getElementById('gakumeiModal');
+      const closeBtn = document.getElementById('gakumeiClose');
+
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        modal.showModal();
+      });
+
+      closeBtn.addEventListener('click', () => modal.close());
+
+      // 画像の外側（暗い部分）をクリックしても閉じる（Escキーでも閉じます）
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) modal.close();
+      });
+    })();
+  </script>
+
+</body>
+</html>
